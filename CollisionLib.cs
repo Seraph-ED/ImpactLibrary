@@ -9,11 +9,12 @@ using Terraria.GameContent.UI;
 using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
-using On.Terraria.GameContent.UI.Elements;
 using Terraria.GameContent.UI.Elements;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using Terraria.ModLoader.Config;
+using System.IO;
+using Terraria.ID;
 
 namespace CollisionLib
 {
@@ -28,10 +29,10 @@ namespace CollisionLib
 
         public override void Load()
         {
-            On.Terraria.Player.Update_NPCCollision += CollisionDetour;
+            Terraria.On_Player.Update_NPCCollision += CollisionDetour;
         }
 
-        private void CollisionDetour(On.Terraria.Player.orig_Update_NPCCollision orig, Player self)
+        private void CollisionDetour(Terraria.On_Player.orig_Update_NPCCollision orig, Player self)
         {
             PhysicsPlayer physics = self.GetModPlayer<PhysicsPlayer>();
 
@@ -113,23 +114,24 @@ namespace CollisionLib
                 }
 
             }
-
-            /*foreach (Terraria.NPC npc in Terraria.Main.npc.Where(n => n.active && n.modNPC != null && n.modNPC is NPCs.Environment.MovablePlatform))
-            {
-                if (new Rectangle((int)self.position.X, (int)self.position.Y + (self.height), self.width, 2).Intersects
-                (new Rectangle((int)npc.position.X, (int)npc.position.Y, npc.width, 8 + (self.velocity.Y > 0 ? (int)self.velocity.Y : 0))) && self.position.Y <= npc.position.Y)
-                {
-                    if (!self.justJumped && self.velocity.Y >= 0)
-                    {
-                        self.gfxOffY = npc.gfxOffY;
-                        self.velocity.Y = 0;
-                        self.fallStart = (int)(self.position.Y / 16f);
-                        self.position.Y = npc.position.Y - self.height + 4;
-                        orig(self);
-                    }
-                }
-            }*/
             orig(self);
+        }
+
+        public override void HandlePacket(BinaryReader reader, int whoAmI)
+        {
+            byte playerNumber = reader.ReadByte();
+            PhysicsPlayer physPlayer = Main.player[playerNumber].GetModPlayer<PhysicsPlayer>();
+            physPlayer.collisionBottom = reader.ReadBoolean();
+            physPlayer.collisionTop = reader.ReadBoolean();
+            physPlayer.collisionRight = reader.ReadBoolean();
+            physPlayer.collisionLeft = reader.ReadBoolean();
+
+
+
+            if (Main.netMode == NetmodeID.Server) {
+                // Forward the changes to the other clients
+                physPlayer.SyncPlayer(-1, whoAmI, false);
+            }
         }
     }
 }

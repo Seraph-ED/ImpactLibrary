@@ -21,7 +21,7 @@ namespace CollisionLib
 
 		public override void Load()
 		{
-			IL.Terraria.Projectile.AI_007_GrapplingHooks += GrapplingHookAIInjection;
+			Terraria.IL_Projectile.AI_007_GrapplingHooks += GrapplingHookAIInjection;
 		}
 
 		private static void GrapplingHookAIInjection(ILContext context)
