@@ -13,6 +13,8 @@ using Terraria.GameContent.UI.Elements;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using Terraria.ModLoader.Config;
+using System.IO;
+using Terraria.ID;
 
 namespace CollisionLib
 {
@@ -113,6 +115,23 @@ namespace CollisionLib
 
             }
             orig(self);
+        }
+
+        public override void HandlePacket(BinaryReader reader, int whoAmI)
+        {
+            byte playerNumber = reader.ReadByte();
+            PhysicsPlayer physPlayer = Main.player[playerNumber].GetModPlayer<PhysicsPlayer>();
+            physPlayer.collisionBottom = reader.ReadBoolean();
+            physPlayer.collisionTop = reader.ReadBoolean();
+            physPlayer.collisionRight = reader.ReadBoolean();
+            physPlayer.collisionLeft = reader.ReadBoolean();
+
+
+
+            if (Main.netMode == NetmodeID.Server) {
+                // Forward the changes to the other clients
+                physPlayer.SyncPlayer(-1, whoAmI, false);
+            }
         }
     }
 }

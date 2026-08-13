@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.ID;
+using Terraria.IO;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 
@@ -456,6 +458,11 @@ namespace CollisionLib
                         }*/
                         currentlyColliding = true;
                     }
+                }
+
+                if (currentlyColliding && Main.myPlayer==i){
+                    NetMessage.SendData(msgType:MessageID.PlayerControls, number:i);
+                    //modPlayer.SendClientChanges(player.targetc)
                 }
 
 

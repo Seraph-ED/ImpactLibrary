@@ -3,16 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ModLoader;
 using Terraria;
 using Microsoft.Xna.Framework;
-using Ionic.Zip;
 
 namespace CollisionLib
 {
@@ -81,6 +74,39 @@ namespace CollisionLib
             collisionPointRight = Vector2.Zero;
             collisionPointTop = Vector2.Zero;
         }
+
+        public override void SyncPlayer(int toWho, int fromWho, bool newPlayer) {
+			ModPacket packet = Mod.GetPacket();
+			packet.Write((byte)Player.whoAmI);
+			packet.Write((bool)collisionBottom);
+            packet.Write((bool)collisionTop);
+            packet.Write((bool)collisionRight);
+            packet.Write((bool)collisionLeft);
+			
+			packet.Send(toWho, fromWho);
+		}
+
+
+        public override void SendClientChanges(ModPlayer clientPlayer)
+        {
+            PhysicsPlayer plr = (PhysicsPlayer)clientPlayer;
+
+            bool updated = plr.collisionBottom == collisionBottom && plr.collisionLeft == collisionLeft && plr.collisionRight == collisionRight && plr.collisionTop == collisionTop;
+
+            if (!updated){
+                SyncPlayer(toWho: -1, fromWho: Main.myPlayer, newPlayer: false);
+            }
+
+        }
+
+        public override void CopyClientState(ModPlayer targetCopy) {
+			PhysicsPlayer plr = (PhysicsPlayer)targetCopy;
+			plr.collisionBottom = collisionBottom;
+            plr.collisionLeft = collisionLeft;
+            plr.collisionRight = collisionRight;
+            plr.collisionTop = collisionTop;
+
+		}
     }
 
 
