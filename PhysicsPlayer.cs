@@ -36,6 +36,8 @@ namespace CollisionLib
         public Vector2 collisionPointLeft = Vector2.Zero;
         public Vector2 collisionPointRight = Vector2.Zero;
 
+        public Vector2 oldCenter = Vector2.Zero;
+
         public int PlatformCounter = 0;
 
         public override void ResetEffects()
@@ -48,13 +50,18 @@ namespace CollisionLib
         {
             --PlatformCounter;
 
-
+            
 
             //sets raycast points
             collisionRaycastBottom = Player.Center + new Vector2(0, (Player.height / 2) + 5);
             collisionRaycastTop = Player.Center + new Vector2(0, -((Player.height / 2) + 6));
             collisionRaycastRight = Player.Center + (new Vector2(((Player.width / 2) + 6), 0));
             collisionRaycastLeft = Player.Center + (new Vector2(-((Player.width / 2) + 6), 0));
+
+            if (Player.oldPosition != null)
+            {
+                oldCenter = Player.oldPosition + new Vector2(Player.width / 2, Player.height / 2);
+            }
         }
 
 

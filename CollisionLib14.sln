@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.32106.194
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CollisionLib14", "CollisionLib14.csproj", "{DFF6C04D-2733-4A45-828F-F457E75CD1A6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CollisionLib", "CollisionLib.csproj", "{0331118E-C1AB-4A88-84D8-F90C6B27D2D2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,15 +11,15 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{DFF6C04D-2733-4A45-828F-F457E75CD1A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DFF6C04D-2733-4A45-828F-F457E75CD1A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DFF6C04D-2733-4A45-828F-F457E75CD1A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DFF6C04D-2733-4A45-828F-F457E75CD1A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0331118E-C1AB-4A88-84D8-F90C6B27D2D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0331118E-C1AB-4A88-84D8-F90C6B27D2D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0331118E-C1AB-4A88-84D8-F90C6B27D2D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0331118E-C1AB-4A88-84D8-F90C6B27D2D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {4FD85583-B462-4F50-BBD3-2BDA13FDEE05}
+		SolutionGuid = {DBBAC314-56B9-435E-935E-52FA0C1A0A69}
 	EndGlobalSection
 EndGlobal

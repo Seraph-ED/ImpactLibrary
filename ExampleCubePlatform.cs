@@ -10,7 +10,7 @@ namespace CollisionLib {
     {
         public override void SetStaticDefaults()
         {
-            DisplayName.SetDefault("Cube Platform");
+            // DisplayName.SetDefault("Cube Platform");
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers(0)
             {
                 Hide = true // Hides this NPC from the Bestiary, useful for multi-part NPCs whom you only want one entry.

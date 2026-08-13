@@ -271,7 +271,7 @@ namespace CollisionLib
             {
                 Player player = Main.player[i];
 
-                if (!player.active)
+                if (!player.active || player.dead)
                 {
                     continue;
                 }
@@ -283,8 +283,39 @@ namespace CollisionLib
 
                 currentlyColliding = false;
 
+
+                bool waivesnapping = false;
+
                 if (collisionStyles[0] > 0)
                 {
+
+                    //detect high speed impacts 1
+                    
+                    if (LineIntersection(endPoints[0], endPoints[1], player.Center, modPlayer.oldCenter) != Vector2.Zero)
+                    {
+
+                        // Main.NewText(modPlayer.oldCenter.AngleTo(player.Center));
+                        //&& Math.Abs(modPlayer.oldCenter.AngleTo(player.Center)) - MathHelper.PiOver2 < 0.45
+                        if (collisionStyles[0] > 1)
+                        {
+                            waivesnapping = true;
+                        }
+                        else
+                        {
+                            float lrp = GetLineIntersectionLerp(endPoints[0], endPoints[1], player.Center, modPlayer.oldCenter);
+                            float displacement = Vector2.Distance(player.Center, modPlayer.oldCenter);
+                            float lrp2 = ((player.width / 2) - 1f) / displacement;
+                            player.Center = Vector2.Lerp(modPlayer.oldCenter, player.Center, lrp - lrp2);
+                            if (player.velocity.Length() >= (player.width / 2) - 1)
+                            {
+                                player.velocity = player.velocity.SafeNormalize(Vector2.Zero) * ((player.width / 2) - 2);
+                            }
+
+
+                        }
+
+                    }
+
                     if (LineIntersection(endPoints[0], endPoints[1], player.Center, modPlayer.collisionRaycastBottom) != Vector2.Zero)
                     {
 
@@ -326,6 +357,31 @@ namespace CollisionLib
                         
                     }
                 }
+
+
+                //detect high speed impacts 1
+                
+                if (collisionStyles.Max() > 0 && !waivesnapping) // Snapping for when not falling
+                {
+
+                    if (LineIntersection(endPoints[0], endPoints[1], player.Center, modPlayer.oldCenter) != Vector2.Zero)
+                    {
+                        float lrp = GetLineIntersectionLerp(endPoints[0], endPoints[1], player.Center, modPlayer.oldCenter);
+                        float displacement = Vector2.Distance(player.Center, modPlayer.oldCenter);
+                        float lrp2 = ((player.width / 2) - 1f) / displacement;
+                        player.Center = Vector2.Lerp(modPlayer.oldCenter, player.Center, lrp - lrp2);
+                        if(player.velocity.Length() >= (player.width/2) - 1)
+                        {
+                            player.velocity = player.velocity.SafeNormalize(Vector2.Zero) * ((player.width / 2) - 2);
+                        }
+                    }
+
+                }
+                
+
+
+
+
                 if (collisionStyles[1] > 0)
                 {
                     if (LineIntersection(endPoints[0], endPoints[1], player.Center, modPlayer.collisionRaycastTop) != Vector2.Zero)
